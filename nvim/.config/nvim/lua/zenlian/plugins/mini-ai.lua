@@ -8,6 +8,12 @@ require('mini.extra').setup()
 local ai = require('mini.ai')
 require('mini.ai').setup {
   n_lines = 500,
+  mappings = {
+    around_last = '',
+    inside_last = '',
+    around_next = '',
+    inside_next = '',
+  },
   custom_textobjects = {
     o = ai.gen_spec.treesitter { -- code block
       a = { '@block.outer', '@conditional.outer', '@loop.outer' },
@@ -16,7 +22,7 @@ require('mini.ai').setup {
     f = ai.gen_spec.treesitter { a = '@function.outer', i = '@function.inner' }, -- function
     c = ai.gen_spec.treesitter { a = '@class.outer', i = '@class.inner' }, -- class
     d = { '%f[%d]%d+' }, -- digits
-    g = MiniExtra.gen_ai_spec.buffer(), -- whole buffer
+    -- g = MiniExtra.gen_ai_spec.buffer(), -- whole buffer, use 'v_al' in nvim-0.13 instead
     i = MiniExtra.gen_ai_spec.indent(),
   },
 }
