@@ -1,7 +1,7 @@
 # vim:ft=gitconfig:
 [user]
 	email = zeninglian@gmail.com
-	name = Zenlian
+	name = zening
 [core]
 	editor = nvim
 	;pager = delta

@@ -16,6 +16,12 @@ if [[ $ZSHRC_ICONS == true ]]; then
     export DOTFILES_TMUX_ICON=" "
 fi
 
+################################################################################
+# television
+################################################################################
+if exists tv; then
+    eval "$(tv init zsh)"
+fi
 
 ################################################################################
 # fzf
@@ -116,3 +122,5 @@ fi
 ####################
 [[ -d $HOME/.luarocks ]] && path+=($HOME/.luarocks/bin)
 
+# opencode
+[[ -d $HOME/.opencode/bin ]] && path+=($HOME/.opencode/bin)

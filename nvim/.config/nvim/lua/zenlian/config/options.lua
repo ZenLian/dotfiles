@@ -46,6 +46,8 @@ local options = {
   wildignorecase = true,
   wildignore = [[.git,.hg,.svn,*.pyc,*.o,*.out,*.jpg,*.jpeg,*.png,*.gif,*.zip,**/tmp/**,*.DS_Store,]]
     .. [[**/node_modules/**,**/bower_modules/**]],
+  -- messagesopt
+  messagesopt = "hit-enter,history:1000,progress:c,pager:<CR>,timeout:4000",
 
   -- windows
   splitkeep = 'screen',

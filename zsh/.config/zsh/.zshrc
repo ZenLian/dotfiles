@@ -40,18 +40,16 @@ done
 [[ $ZSHRC_PROMPT != true ]] && plug "romkatv/powerlevel10k"
 [[ $ZSHRC_KEYMAPS != true ]] && plug "jeffreytse/zsh-vi-mode"
 
+plug "zsh-users/zsh-completions"
+autoload -Uz compinit && compinit
+plug "Aloxaf/fzf-tab"
+
 if [[ $ZSHRC_DEFER == true ]]; then
-    zsh-defer -t 0.1 plug "Aloxaf/fzf-tab"
     zsh-defer -t 0.5 plug "zsh-users/zsh-autosuggestions"
     zsh-defer plug "zdharma-continuum/fast-syntax-highlighting"
-    #zsh-defer plug "zsh-users/zsh-history-substring-search"
-    zsh-defer -t 0.2 plug "zsh-users/zsh-completions"
 else
-    plug "Aloxaf/fzf-tab"
     plug "zsh-users/zsh-autosuggestions"
     plug "zdharma-continuum/fast-syntax-highlighting"
-    #plug "zsh-users/zsh-history-substring-search"
-    plug "zsh-users/zsh-completions"
 fi
 
 ##########################################

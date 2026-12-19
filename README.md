@@ -3,14 +3,7 @@
 ## 下载和安装
 
 ```shell
-git clone --recursive git@github.com:ZenLian/dotfiles.git
-```
-
-`clone` 时如果没有加 `--recursive`，需要手动更新 git 子模块：
-
-```shell
-git submodule init
-git submodule update
+git clone ssh://git@codeberg.org/zening/dotfiles.git
 ```
 
 安装某个配置，比如 vim：
@@ -76,12 +69,6 @@ ln -sf nvim-*.appimage nvim
 Windows 端需要安装 NerdFont 字体:
 
 - https://github.com/ryanoasis/nerd-fonts/releases/download/v3.3.0/FiraMono.zip
-
-## 桌面环境
-
-- 桌面：hyprland
-- 状态栏：waybar
-- 终端：kitty
 
 ## FAQ
 
