@@ -12,7 +12,7 @@ return {
       python = { 'ruff_fix', 'ruff_format', 'ruff_organize_imports' },
     },
     format_on_save = function(bufnr)
-      if require('zenlian.util.format').enabled(bufnr) then
+      if require('zening.util.format').enabled(bufnr) then
         return {}
       else
         return nil
@@ -20,7 +20,7 @@ return {
     end,
   },
   init = function()
-    require('zenlian.util.format').setup()
+    require('zening.util.format').setup()
   end,
   config = function(_, opts)
     require('conform').setup(opts)

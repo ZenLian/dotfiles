@@ -1,7 +1,7 @@
 local function setup()
   local heirline = require('heirline')
   local conditions = require('heirline.conditions')
-  local lib = require('zenlian.util.heirline')
+  local lib = require('zening.util.heirline')
 
   local C = require('catppuccin.palettes').get_palette()
   lib.setup {

@@ -25,5 +25,5 @@ for _, name in ipairs(disabled_plugins) do
   vim.g['loaded_' .. name] = 1
 end
 
-require('zenlian.config')
--- require('zenlian.plugins')
+require('zening.config')
+require('zening.plugins')

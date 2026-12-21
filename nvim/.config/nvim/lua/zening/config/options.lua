@@ -2,7 +2,7 @@ vim.g.mapleader = ' '
 vim.g.maplocalleader = '\\'
 
 -- global variables
-vim.g.zl_autoformat = true
+vim.g.zn_autoformat = true
 
 local options = {
   -- gui
@@ -27,7 +27,7 @@ local options = {
   foldenable = true,
   foldmethod = 'expr',
   foldexpr = 'v:lua.vim.treesitter.foldexpr()',
-  foldtext = 'v:lua.require("zenlian.util.fold").foldtext()',
+  foldtext = 'v:lua.require("zening.util.fold").foldtext()',
   foldlevel = 99,
   foldlevelstart = 99,
   -- inside

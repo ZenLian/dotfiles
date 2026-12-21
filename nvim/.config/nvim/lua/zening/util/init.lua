@@ -52,12 +52,12 @@ end
 --- @param bufnr? integer
 M.root = function(bufnr)
   bufnr = bufnr or vim.api.nvim_get_current_buf()
-  if not vim.b[bufnr].zl_rootdir then
-    local lsputil = require('zenlian.util.lsp')
+  if not vim.b[bufnr].zn_rootdir then
+    local lsputil = require('zening.util.lsp')
     local root_pattern = { '.git', '.editorconfig' }
-    vim.b[bufnr].zl_rootdir = lsputil.root(bufnr) or vim.fs.root(bufnr, root_pattern)
+    vim.b[bufnr].zn_rootdir = lsputil.root(bufnr) or vim.fs.root(bufnr, root_pattern)
   end
-  return vim.b[bufnr].zl_rootdir
+  return vim.b[bufnr].zn_rootdir
 end
 
 ---------- Lazy Utils ----------

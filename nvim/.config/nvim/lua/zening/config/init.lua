@@ -1,0 +1,6 @@
+require('zening.config.options')
+require('zening.config.keymaps')
+require('zening.config.autocmds')
+require('zening.config.diagnostics')
+require('zening.config.lsp')
+require('zening.config.ui2')

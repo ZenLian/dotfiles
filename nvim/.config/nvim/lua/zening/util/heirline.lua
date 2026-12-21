@@ -1,7 +1,7 @@
 local heirline = require('heirline')
 local conditions = require('heirline.conditions')
 local heir_utils = require('heirline.utils')
-local Util = require('zenlian.util')
+local Util = require('zening.util')
 
 local M = {
   trim = function()
@@ -425,7 +425,7 @@ end
 
 function M.diagnostics(opts)
   opts = Util.tbl_extend({}, opts)
-  local icons = require('zenlian.config.diagnostics').icons
+  local icons = require('zening.config.diagnostics').icons
 
   return {
     condition = conditions.has_diagnostics,

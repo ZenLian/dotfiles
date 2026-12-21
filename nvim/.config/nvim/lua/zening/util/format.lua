@@ -1,12 +1,12 @@
-local util = require('zenlian.util')
+local util = require('zening.util')
 local M = {}
 
 function M.enabled(bufnr)
   if bufnr == nil or bufnr == 0 then
     bufnr = vim.api.nvim_get_current_buf()
   end
-  local gaf = vim.g.zl_autoformat
-  local baf = vim.b[bufnr].zl_autoformat
+  local gaf = vim.g.zn_autoformat
+  local baf = vim.b[bufnr].zn_autoformat
   if baf ~= nil then
     return baf
   end
@@ -18,10 +18,10 @@ function M.enable(state, buf)
     state = true
   end
   if buf then
-    vim.b.zl_autoformat = state
+    vim.b.zn_autoformat = state
   else
-    vim.g.zl_autoformat = state
-    vim.b.zl_autoformat = nil
+    vim.g.zn_autoformat = state
+    vim.b.zn_autoformat = nil
   end
 end
 
@@ -40,7 +40,7 @@ function M.snacks_toggle(buf)
     name = 'Format On Save (' .. (buf and 'Buffer' or 'Global') .. ')',
     get = function()
       if not buf then
-        return vim.g.zl_autoformat == nil or vim.g.zl_autoformat
+        return vim.g.zn_autoformat == nil or vim.g.zn_autoformat
       else
         return M.enabled()
       end

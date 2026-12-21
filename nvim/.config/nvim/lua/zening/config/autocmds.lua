@@ -1,5 +1,5 @@
 local function augroup(name)
-  return vim.api.nvim_create_augroup('zenlian_' .. name, { clear = true })
+  return vim.api.nvim_create_augroup('zening_' .. name, { clear = true })
 end
 
 -- FIXME: not work on ubuntu20.04(nvim-0.10.4)
@@ -17,10 +17,10 @@ vim.api.nvim_create_autocmd('BufReadPost', {
   callback = function(event)
     local exclude = { 'gitcommit' }
     local buf = event.buf
-    if vim.tbl_contains(exclude, vim.bo[buf].filetype) or vim.b[buf].zl_last_loc then
+    if vim.tbl_contains(exclude, vim.bo[buf].filetype) or vim.b[buf].zn_last_loc then
       return
     end
-    vim.b[buf].zl_last_loc = true
+    vim.b[buf].zn_last_loc = true
     local mark = vim.api.nvim_buf_get_mark(buf, '"')
     local lcount = vim.api.nvim_buf_line_count(buf)
     if mark[1] > 0 and mark[1] <= lcount then

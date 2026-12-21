@@ -3,7 +3,7 @@
 ----------------------------------------------
 local M = {}
 
-local Util = require('zenlian.util')
+local Util = require('zening.util')
 
 local map = vim.keymap.set
 

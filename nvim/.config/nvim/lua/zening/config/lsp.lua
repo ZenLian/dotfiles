@@ -25,7 +25,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
     end
 
     -- lsp keymaps
-    local map = require('zenlian.util.keymap').set
+    local map = require('zening.util.keymap').set
     map({
       { 'K', vim.lsp.buf.hover, desc = 'Hover Documentation' },
       { 'gd', '<cmd>FzfLua lsp_definitions<cr>', desc = 'Goto Definitions' },
