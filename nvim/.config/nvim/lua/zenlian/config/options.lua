@@ -47,7 +47,7 @@ local options = {
   wildignore = [[.git,.hg,.svn,*.pyc,*.o,*.out,*.jpg,*.jpeg,*.png,*.gif,*.zip,**/tmp/**,*.DS_Store,]]
     .. [[**/node_modules/**,**/bower_modules/**]],
   -- messagesopt
-  messagesopt = "hit-enter,history:1000,progress:c,pager:<CR>,timeout:4000",
+  messagesopt = 'hit-enter,history:1000,progress:c,pager:<CR>,timeout:4000',
 
   -- windows
   splitkeep = 'screen',
@@ -146,20 +146,4 @@ local options = {
 
 for name, value in pairs(options) do
   vim.opt[name] = value
-end
-
--- disable some builtin plugins
-local disabled_plugins = {
-  'gzip',
-  'matchit',
-  -- 'matchparen',
-  'netrwPlugin',
-  'tarPlugin',
-  'tar',
-  'tohtml',
-  'tutor',
-  'zipPlugin',
-}
-for _, name in ipairs(disabled_plugins) do
-  vim.g['loaded_' .. name] = 1
 end

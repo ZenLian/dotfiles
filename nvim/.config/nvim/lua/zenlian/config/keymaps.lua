@@ -138,7 +138,6 @@ map('v', '<C-_>', 'gc', { desc = 'Toggle comment' })
 
 -- vim.pack
 map('n', '<leader>pp', vim.pack.update, { desc = 'Update Plugins' })
-map('n', '<leader>pd', vim.pack.del, { desc = 'Clean Up Plugins' })
 map('n', '<leader>pl', function()
   vim.pack.update(nil, { target = 'lockfile' })
 end, { desc = 'Recover Plugins from lockfile' })

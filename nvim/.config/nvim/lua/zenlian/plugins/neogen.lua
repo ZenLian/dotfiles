@@ -1,6 +1,15 @@
-vim.pack.add { 'https://github.com/danymat/neogen' }
-require('neogen').setup {
-  snippet_engine = 'nvim',
+return {
+  'danymat/neogen',
+  keys = {
+    {
+      '<leader>lg',
+      function()
+        require('neogen').generate()
+      end,
+      desc = 'Generate Annotations (Neogen)',
+    },
+  },
+  opts = {
+    snippet_engine = 'nvim',
+  },
 }
-
-vim.keymap.set('n', '<leader>lg', require('neogen').generate, { desc = 'Generate Annotations (Neogen)' })

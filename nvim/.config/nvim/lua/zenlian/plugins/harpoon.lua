@@ -1,48 +1,58 @@
-vim.pack.add {
-  {
-    src = 'https://github.com/ThePrimeagen/harpoon',
-    version = 'harpoon2',
-  },
-}
+local function setup()
+  local harpoon = require('harpoon')
+  harpoon:setup {
+    settings = {
+      save_on_toggle = true,
+    },
+  }
 
--- Setup
-local harpoon = require('harpoon')
-harpoon:setup {
-  settings = {
-    save_on_toggle = true,
-  },
-}
+  -- Highlight current file in the harpoon buffer list
+  local harpoon_extensions = require('harpoon.extensions')
+  harpoon:extend(harpoon_extensions.builtins.highlight_current_file())
 
--- Highlight current file in the harpoon buffer list
-local harpoon_extensions = require('harpoon.extensions')
-harpoon:extend(harpoon_extensions.builtins.highlight_current_file())
+  -- add keymaps for opening files in splits & tabs.
+  harpoon:extend {
+    UI_CREATE = function(cx)
+      vim.keymap.set('n', '<C-v>', function()
+        harpoon.ui:select_menu_item { vsplit = true }
+      end, { buffer = cx.bufnr })
 
--- add keymaps for opening files in splits & tabs.
-harpoon:extend {
-  UI_CREATE = function(cx)
-    vim.keymap.set('n', '<C-v>', function()
-      harpoon.ui:select_menu_item { vsplit = true }
-    end, { buffer = cx.bufnr })
+      vim.keymap.set('n', '<C-x>', function()
+        harpoon.ui:select_menu_item { split = true }
+      end, { buffer = cx.bufnr })
 
-    vim.keymap.set('n', '<C-x>', function()
-      harpoon.ui:select_menu_item { split = true }
-    end, { buffer = cx.bufnr })
+      vim.keymap.set('n', '<C-t>', function()
+        harpoon.ui:select_menu_item { tabedit = true }
+      end, { buffer = cx.bufnr })
+    end,
+  }
 
-    vim.keymap.set('n', '<C-t>', function()
-      harpoon.ui:select_menu_item { tabedit = true }
-    end, { buffer = cx.bufnr })
-  end,
-}
-
--- add global keymaps
-vim.keymap.set('n', '<leader>ha', function()
-  require('harpoon'):list():add()
-end, { desc = 'Harpoon Add File' })
-vim.keymap.set('n', '<leader>hh', function()
-  require('harpoon').ui:toggle_quick_menu(harpoon:list(), { border = vim.o.winborder })
-end, { desc = 'Harpoon Quick Menu' })
-for i = 1, 5 do
-  vim.keymap.set('n', '<leader>h' .. i, function()
-    require('harpoon'):list():select(i)
-  end, { desc = 'Harpoon to File ' .. i })
+  -- add global keymaps
+  vim.keymap.set('n', '<leader>ha', function()
+    require('harpoon'):list():add()
+  end, { desc = 'Harpoon Add File' })
+  vim.keymap.set('n', '<leader>hh', function()
+    require('harpoon').ui:toggle_quick_menu(harpoon:list(), { border = vim.o.winborder })
+  end, { desc = 'Harpoon Quick Menu' })
+  for i = 1, 5 do
+    vim.keymap.set('n', '<leader>h' .. i, function()
+      require('harpoon'):list():select(i)
+    end, { desc = 'Harpoon to File ' .. i })
+  end
 end
+
+return {
+  'ThePrimeagen/harpoon',
+  branch = 'harpoon2',
+  dependencies = { 'nvim-lua/plenary.nvim' },
+  keys = {
+    '<leader>ha',
+    '<leader>hh',
+    '<leader>h1',
+    '<leader>h2',
+    '<leader>h3',
+    '<leader>h4',
+    '<leader>h5',
+  },
+  config = setup,
+}

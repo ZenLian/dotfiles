@@ -1,5 +1,4 @@
--- event = { 'BufReadPost', 'BufNewFile', 'BufWritePre' },
-vim.g.rainbow_delimiters = {
+local config = {
   strategy = {
     -- Disabled for very large files
     [''] = function(bufnr)
@@ -25,6 +24,10 @@ vim.g.rainbow_delimiters = {
   },
 }
 
-vim.pack.add {
-  'https://github.com/hiphish/rainbow-delimiters.nvim',
+return {
+  'hiphish/rainbow-delimiters.nvim',
+  event = { 'BufReadPre', 'BufNewFile' },
+  init = function()
+    vim.g.rainbow_delimiters = config
+  end,
 }

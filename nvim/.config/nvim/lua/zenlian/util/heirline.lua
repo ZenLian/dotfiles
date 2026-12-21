@@ -2,7 +2,6 @@ local heirline = require('heirline')
 local conditions = require('heirline.conditions')
 local heir_utils = require('heirline.utils')
 local Util = require('zenlian.util')
-local Config = require('zenlian.config')
 
 local M = {
   trim = function()

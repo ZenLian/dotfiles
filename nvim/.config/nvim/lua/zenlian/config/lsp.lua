@@ -34,7 +34,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
       { 'grn', vim.lsp.buf.rename },
       { 'grr', '<cmd>FzfLua lsp_references<cr>', desc = 'Goto References' },
       { 'grt', '<cmd>FzfLua lsp_typedefs<cr>', desc = 'Goto Type Definitions' },
-      { 'grn', vim.lsp.codelens.run },
+      { 'grc', vim.lsp.codelens.run },
       { 'gO', vim.lsp.buf.document_symbol },
       { '<C-s>', vim.lsp.buf.signature_help, mode = { 'i' } },
       -- gx handles textDocument/documentLink

@@ -1,6 +1,3 @@
-vim.pack.add { 'https://github.com/lewis6991/gitsigns.nvim' }
--- event = { 'BufReadPost', 'BufNewFile', 'BufWritePre' },
-
 local opts = {
   on_attach = function(buffer)
     local gitsigns = require('gitsigns')
@@ -26,7 +23,7 @@ local opts = {
     end, 'Next Hunk')
     map({ 'n', 'v' }, '<leader>ghs', gitsigns.stage_hunk, '(Un)Stage Hunk')
     map({ 'n', 'v' }, '<leader>ghr', gitsigns.reset_hunk, 'Reset Hunk')
-    map('n', '<leader>ghp', gitsigns.preview_hunk_inline, 'Stage Buffer')
+    map('n', '<leader>ghp', gitsigns.preview_hunk_inline, 'Preview Hunk Inline')
     map('n', '<leader>ghS', gitsigns.stage_buffer, 'Stage Buffer')
     map('n', '<leader>ghR', gitsigns.reset_buffer, 'Reset Buffer')
     map('n', '<leader>gb', function()
@@ -39,6 +36,16 @@ local opts = {
     -- end, 'Diffthis~')
     map({ 'o', 'x' }, 'ih', ':<C-U>Gitsigns select_hunk<CR>', 'Git Hunk')
     map({ 'o', 'x' }, 'ah', ':<C-U>Gitsigns select_hunk<CR>', 'Git Hunk')
+  end,
+}
+
+return {
+  'lewis6991/gitsigns.nvim',
+  event = { 'BufReadPre', 'BufNewFile' },
+  dependencies = { 'folke/snacks.nvim' },
+  opts = opts,
+  config = function(_, resolved_opts)
+    require('gitsigns').setup(resolved_opts)
 
     Snacks.toggle({
       id = 'git_signs',
@@ -62,4 +69,3 @@ local opts = {
     }):map('<leader>\\b')
   end,
 }
-require('gitsigns').setup(opts)
