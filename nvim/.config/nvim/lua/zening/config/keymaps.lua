@@ -60,20 +60,21 @@ map('n', '<leader><tab>d', '<cmd>tabclose<cr>', { desc = 'Close Tab' })
 map('n', '<leader><tab>[', '<cmd>tabprevious<cr>', { desc = 'Previous Tab' })
 
 -- Clear search and stop snippet on escape
-map({ 'i', 'n', 's' }, '<esc>', function()
-  vim.cmd('noh')
+map({ 'i', 's' }, '<esc>', function()
+  vim.cmd('nohlsearch')
   vim.snippet.stop()
   return '<esc>'
 end, { expr = true, desc = 'Escape and Clear hlsearch' })
 
 -- Clear search, diff update and redraw
 -- taken from runtime/lua/_editor.lua
-map(
-  'n',
-  '<leader>ur',
-  '<Cmd>nohlsearch<Bar>diffupdate<Bar>normal! <C-L><CR>',
-  { desc = 'Redraw / Clear hlsearch / Diff Update' }
-)
+vim.keymap.set('n', '<esc>', function()
+  vim.cmd('nohlsearch')
+  vim.cmd('diffupdate')
+  vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace('nvim.multicursor'), 0, -1)
+  vim.snippet.stop()
+  vim.cmd('normal! \12') -- <C-L>
+end, { desc = 'Redraw / Clear hlsearch / Diff Update / Clear multicursor' })
 
 -- https://github.com/mhinz/vim-galore#saner-behavior-of-n-and-n
 map('n', 'n', "'Nn'[v:searchforward].'zv'", { expr = true, desc = 'Next Search Result' })
