@@ -1,4 +1,5 @@
 local specs = {
+  require('zening.plugins.colorscheme'),
   -- base libs
   {
     'nvim-lua/plenary.nvim',
@@ -11,7 +12,6 @@ local specs = {
   require('zening.plugins.arborist'),
   require('zening.plugins.blink'),
   require('zening.plugins.codediff'),
-  require('zening.plugins.colorscheme'),
   require('zening.plugins.conform'),
   require('zening.plugins.flash'),
   require('zening.plugins.fzf'),
@@ -30,7 +30,6 @@ local specs = {
   require('zening.plugins.neo-tree'),
   require('zening.plugins.oil'),
   require('zening.plugins.pairs'),
-  require('zening.plugins.rainbow-delimiters'),
   require('zening.plugins.snacks'),
   require('zening.plugins.trouble'),
   require('zening.plugins.which-key'),

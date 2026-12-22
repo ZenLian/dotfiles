@@ -8,10 +8,10 @@ end
 
 return {
   'MeanderingProgrammer/render-markdown.nvim',
-  ft = { 'markdown', 'codecompanion' },
+  ft = { 'markdown' },
   dependencies = { 'folke/snacks.nvim' },
   opts = {
-    file_types = { 'markdown', 'codecompanion' },
+    file_types = { 'markdown' },
     preset = 'obsidian',
     heading = {
       sign = false,

@@ -1,7 +1,7 @@
 return {
   'saghen/blink.pairs',
   dependencies = 'saghen/blink.lib',
-  event = { 'InsertEnter', 'CmdlineEnter' },
+  event = { 'BufReadPre', 'BufNewFile' },
   version = '*',
   -- download prebuilt binaries from github releases, must be on a versioned release
   build = function()

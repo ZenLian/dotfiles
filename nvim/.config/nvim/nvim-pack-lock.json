@@ -111,17 +111,9 @@
       "rev": "4111fbea7a68b1f64527f3e531f78be895b286ee",
       "src": "https://github.com/stevearc/oil.nvim"
     },
-    "pack.nvim": {
-      "rev": "b7d4052374656ddd3e3601e47278132530a3c950",
-      "src": "https://github.com/igmrrf/pack.nvim"
-    },
     "plenary.nvim": {
       "rev": "74b06c6c75e4eeb3108ec01852001636d85a932b",
       "src": "https://github.com/nvim-lua/plenary.nvim"
-    },
-    "rainbow-delimiters.nvim": {
-      "rev": "65734f76783705255d9ede8a6e4692e1572801a5",
-      "src": "https://github.com/hiphish/rainbow-delimiters.nvim"
     },
     "render-markdown.nvim": {
       "rev": "d0eec75532054052517b493f70d9e804fb40a35c",

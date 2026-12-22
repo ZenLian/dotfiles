@@ -17,6 +17,7 @@ return {
       desc = 'Search and Replace(Grug-Far)',
     },
   },
+  cmd = { 'GrugFar', 'GrugFarWithin' },
   opts = {
     headerMaxWidth = 80,
   },

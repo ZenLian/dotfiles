@@ -7,24 +7,7 @@ return {
     'moyiz/blink-emoji.nvim',
     'MahanRahmati/blink-nerdfont.nvim',
   },
-  build = function(ctx)
-    -- build 时依赖可能还没安装/进 rtp，这里手动补齐后再触发编译
-    local blink_lib = vim.fs.joinpath(vim.fs.dirname(ctx.path), 'blink.lib')
-    if vim.fn.isdirectory(blink_lib) == 0 then
-      return
-    end
-    local rtp = ',' .. vim.o.runtimepath .. ','
-    for _, dir in ipairs({ blink_lib, ctx.path }) do
-      if not rtp:find(',' .. dir .. ',', 1, true) then
-        vim.opt.runtimepath:append(dir)
-      end
-      for _, pat in ipairs({ '/lua/?.lua', '/lua/?/init.lua' }) do
-        local entry = dir .. pat
-        if not package.path:find(entry, 1, true) then
-          package.path = package.path .. ';' .. entry
-        end
-      end
-    end
+  build = function()
     require('blink.cmp').build():pwait()
   end,
   opts = {
@@ -51,15 +34,21 @@ return {
     },
     sources = {
       default = {
+        'lazydev',
         'lsp',
         'path',
         'snippets',
         'buffer',
         -- custom sources
-        'emoji',
-        'nerdfont',
+        -- 'emoji',
+        -- 'nerdfont',
       },
       providers = {
+        lazydev = {
+          name = 'LazyDev',
+          module = 'lazydev.integrations.blink',
+          score_offset = 100,
+        },
         emoji = {
           module = 'blink-emoji',
           name = 'Emoji',

@@ -5,8 +5,6 @@ return {
     install_popular = true,
     ensure_installed = {
       'cmake',
-      'markdown',
-      'latex',
     },
   },
 }

@@ -19,7 +19,7 @@ local opts = {
   },
   actions = {
     files = {
-      true, -- uncomment to inherit all the below in your custom config
+      true,
     },
   },
 }
